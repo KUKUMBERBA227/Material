@@ -55,7 +55,7 @@ fun buildScheme(prefs: LauncherPrefs, context: android.content.Context): ColorSc
 }
 
 private fun onColor(c: Color): Color =
-    if (c.luminance > 0.5f) Color.Black else Color.White
+    if (0.299f * c.red + 0.587f * c.green + 0.114f * c.blue > 0.5f) Color.Black else Color.White
 
 private fun Color.lighten(f: Float): Color = Color(
     red + (1f - red) * f, green + (1f - green) * f, blue + (1f - blue) * f, alpha
