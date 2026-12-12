@@ -22,7 +22,6 @@ class LauncherPrefs(context: Context) {
     var surface by mutableStateOf(Color(sp.getInt("surface", 0xFF1C1B1F.toInt())))
     var iconShape by mutableStateOf(sp.getInt("iconShape", 0)) // 0 круг, 1 скругл. квадрат, 2 squircle
     var iconTint by mutableStateOf(sp.getBoolean("iconTint", true)) // монохром M3D
-    var searchAtBottom by mutableStateOf(sp.getBoolean("searchBottom", true))
     var columns by mutableStateOf(sp.getInt("columns", 4))
     var docTree by mutableStateOf(sp.getString("docTree", "") ?: "")
 
@@ -36,7 +35,6 @@ class LauncherPrefs(context: Context) {
             .putInt("surface", surface.toArgb())
             .putInt("iconShape", iconShape)
             .putBoolean("iconTint", iconTint)
-            .putBoolean("searchBottom", searchBottom)
             .putInt("columns", columns)
             .putString("docTree", docTree)
             .apply()
